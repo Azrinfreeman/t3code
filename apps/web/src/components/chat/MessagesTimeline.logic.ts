@@ -533,7 +533,7 @@ function maxIsoTimestamp(a: string | null, b: string | null): string | null {
 
 export type TimelineLatestRun = Pick<
   ThreadRunSummary,
-  "runId" | "status" | "startedAt" | "completedAt" | "turnEnded"
+  "runId" | "status" | "startedAt" | "completedAt" | "turnEnded" | "outputTokensPerSecond"
 >;
 
 const LIVE_ACTIVITY_ROW_ID = "live-activity-row";
@@ -1418,12 +1418,22 @@ function deriveTurnFolds(input: {
           );
     const { resolve } = input;
     const duration = elapsedMs !== null ? formatDuration(elapsedMs, resolve) : null;
+    const outputSpeed =
+      input.latestRun?.runId === runId ? input.latestRun.outputTokensPerSecond : undefined;
+    const tokensPerSecond =
+      outputSpeed === undefined
+        ? null
+        : outputSpeed < 10
+          ? outputSpeed.toFixed(1)
+          : String(Math.round(outputSpeed));
     const label = isStoppedTurn
       ? duration
         ? resolve(msg`You stopped after ${{ duration }}`)
         : resolve(msg("You stopped this response"))
       : duration
-        ? resolve(msg`Worked for ${{ duration }}`)
+        ? tokensPerSecond === null
+          ? resolve(msg`Worked for ${{ duration }}`)
+          : resolve(msg`Worked for ${{ duration }} · ${{ tokensPerSecond }} tokens/s`)
         : resolve(msg("Worked"));
 
     // The top row keeps the whole turn's time, steers included. Work after a

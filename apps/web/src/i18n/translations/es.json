@@ -5637,6 +5637,7 @@
   "78c7ab410041fdc3": "Detuviste esta respuesta",
   "5adf4a9b90f2f182": ["Trabajó durante ", ["duration"]],
   "29b81a372276b911": "Trabajó",
+  "f2cbf6c8e3ad35a8": ["Worked for ", ["duration"], " · ", ["tokensPerSecond"], " tokens/s"],
   "dcfb78b72269e855": ["Continuó durante ", ["duration"]],
   "01d648b9b0fedad7": "Continuó",
   "5ede12d8455e7071": "Trabajo anterior",

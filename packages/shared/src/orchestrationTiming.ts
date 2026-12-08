@@ -19,6 +19,18 @@ export function deriveSubagentElapsedMs(
   return Number.isFinite(start) && Number.isFinite(end) ? Math.max(0, end - start) : null;
 }
 
+/** Output tokens per second over a turn's wall-clock time; null when either side is unknown. */
+export function deriveOutputTokensPerSecond(input: {
+  readonly outputTokens: number;
+  readonly startedAtMs: number | null;
+  readonly completedAtMs: number | null;
+}): number | null {
+  const { outputTokens, startedAtMs, completedAtMs } = input;
+  if (outputTokens <= 0 || startedAtMs === null || completedAtMs === null) return null;
+  const seconds = (completedAtMs - startedAtMs) / 1_000;
+  return Number.isFinite(seconds) && seconds > 0 ? outputTokens / seconds : null;
+}
+
 export function formatDuration(durationMs: number): string {
   if (!Number.isFinite(durationMs) || durationMs < 0) return "0ms";
   if (durationMs < 1_000) return `${Math.max(1, Math.round(durationMs))}ms`;

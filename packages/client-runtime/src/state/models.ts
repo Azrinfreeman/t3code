@@ -96,6 +96,8 @@ export interface ThreadRunSummary {
    * generating while the server settles it.
    */
   readonly turnEnded?: boolean;
+  /** Main-agent output tokens per second, once the provider reports a complete count for the turn. */
+  readonly outputTokensPerSecond?: number;
   /**
    * Set while the run is open but its provider has not started a turn, so the
    * provider is still launching and nothing is generating. Clients show it

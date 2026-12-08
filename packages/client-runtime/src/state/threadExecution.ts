@@ -41,6 +41,7 @@ import {
   resolveSelectableModel,
   withLegacyUltracodeEffort,
 } from "@t3tools/shared/model";
+import { deriveOutputTokensPerSecond } from "@t3tools/shared/orchestrationTiming";
 import { unsentManualContinuationSource } from "@t3tools/shared/orchestrationV2ManualContinuation";
 import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
@@ -217,14 +218,23 @@ function summarizeThreadRun(
   run: OrchestrationV2ThreadProjection["runs"][number],
   providers?: ProviderDrivers,
 ): ThreadRunSummary {
-  const turnStatus = ACTIVITY_RUN_STATUSES.has(run.status)
-    ? latestProviderTurnForAttempt(projection.providerTurns, run.activeAttemptId)?.status
-    : undefined;
+  const turn = latestProviderTurnForAttempt(projection.providerTurns, run.activeAttemptId);
+  const turnStatus = ACTIVITY_RUN_STATUSES.has(run.status) ? turn?.status : undefined;
+  const usage = turn?.turnTokenUsage;
+  const outputTokensPerSecond =
+    usage?.usageStatus === "complete" && usage.localCommand !== true
+      ? deriveOutputTokensPerSecond({
+          outputTokens: usage.outputTokens,
+          startedAtMs: turn?.startedAt ? DateTime.toEpochMillis(turn.startedAt) : null,
+          completedAtMs: turn?.completedAt ? DateTime.toEpochMillis(turn.completedAt) : null,
+        })
+      : null;
   const session = projection.providerSessions.findLast(
     (candidate) => candidate.providerInstanceId === run.providerInstanceId,
   );
   const phase = startupPhaseFor(projection, session);
   return {
+    ...(outputTokensPerSecond === null ? {} : { outputTokensPerSecond }),
     runId: run.id,
     status: run.status,
     requestedAt: DateTime.formatIso(run.requestedAt),

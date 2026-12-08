@@ -1,6 +1,33 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { deriveSubagentElapsedMs, formatDuration } from "./orchestrationTiming.ts";
+import {
+  deriveOutputTokensPerSecond,
+  deriveSubagentElapsedMs,
+  formatDuration,
+} from "./orchestrationTiming.ts";
+
+describe("deriveOutputTokensPerSecond", () => {
+  it("divides output tokens by the turn's wall-clock seconds", () => {
+    expect(
+      deriveOutputTokensPerSecond({ outputTokens: 900, startedAtMs: 0, completedAtMs: 3_000 }),
+    ).toBe(300);
+  });
+
+  it("is null when the count, either timestamp, or a positive duration is missing", () => {
+    expect(
+      deriveOutputTokensPerSecond({ outputTokens: 0, startedAtMs: 0, completedAtMs: 1_000 }),
+    ).toBeNull();
+    expect(
+      deriveOutputTokensPerSecond({ outputTokens: 10, startedAtMs: null, completedAtMs: 1_000 }),
+    ).toBeNull();
+    expect(
+      deriveOutputTokensPerSecond({ outputTokens: 10, startedAtMs: 1_000, completedAtMs: null }),
+    ).toBeNull();
+    expect(
+      deriveOutputTokensPerSecond({ outputTokens: 10, startedAtMs: 1_000, completedAtMs: 1_000 }),
+    ).toBeNull();
+  });
+});
 
 describe("formatDuration", () => {
   it.each([

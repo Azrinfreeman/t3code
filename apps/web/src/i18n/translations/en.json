@@ -5538,6 +5538,7 @@
   "78c7ab410041fdc3": "You stopped this response",
   "5adf4a9b90f2f182": ["Worked for ", ["duration"]],
   "29b81a372276b911": "Worked",
+  "f2cbf6c8e3ad35a8": ["Worked for ", ["duration"], " · ", ["tokensPerSecond"], " tokens/s"],
   "dcfb78b72269e855": ["Continued for ", ["duration"]],
   "01d648b9b0fedad7": "Continued",
   "5ede12d8455e7071": "Earlier work",
