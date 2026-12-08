@@ -5324,6 +5324,7 @@
   "78c7ab410041fdc3": "この応答を停止しました",
   "5adf4a9b90f2f182": [["duration"], "作業しました"],
   "29b81a372276b911": "作業しました",
+  "f2cbf6c8e3ad35a8": ["Worked for ", ["duration"], " · ", ["tokensPerSecond"], " tokens/s"],
   "dcfb78b72269e855": [["duration"], " 続行しました"],
   "01d648b9b0fedad7": "続行しました",
   "5ede12d8455e7071": "以前の作業",

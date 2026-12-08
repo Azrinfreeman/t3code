@@ -5093,6 +5093,7 @@
   "78c7ab410041fdc3": "你停止了这次回复",
   "5adf4a9b90f2f182": ["工作了 ", ["duration"]],
   "29b81a372276b911": "已工作",
+  "f2cbf6c8e3ad35a8": ["Worked for ", ["duration"], " · ", ["tokensPerSecond"], " tokens/s"],
   "dcfb78b72269e855": ["继续工作了 ", ["duration"]],
   "01d648b9b0fedad7": "继续工作",
   "5ede12d8455e7071": "更早的工作",

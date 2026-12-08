@@ -5698,6 +5698,7 @@
   "78c7ab410041fdc3": "Du hast diese Antwort gestoppt",
   "5adf4a9b90f2f182": [["duration"], " gearbeitet"],
   "29b81a372276b911": "Gearbeitet",
+  "f2cbf6c8e3ad35a8": ["Worked for ", ["duration"], " · ", ["tokensPerSecond"], " tokens/s"],
   "dcfb78b72269e855": [["duration"], " weitergearbeitet"],
   "01d648b9b0fedad7": "Weitergearbeitet",
   "5ede12d8455e7071": "Frühere Arbeit",
